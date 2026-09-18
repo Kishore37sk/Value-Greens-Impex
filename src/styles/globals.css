@@ -1,0 +1,331 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   VALUE GREENS IMPEX — BRAND TOKENS
+   Every colour below is sampled from or harmonised with the official logo
+   (src/assets/logo/value-greens-impex-logo.png).
+   Change a value here and it updates everywhere on the site.
+   ========================================================================== */
+@theme {
+  /* --- Neutrals / canvas ------------------------------------------------ */
+  --color-canvas: #fbfaf5; /* page background, warm off-white */
+  --color-canvas-soft: #f4f1e7; /* alternating section background */
+  --color-canvas-deep: #ece7d8; /* quiet dividers, inset panels */
+  --color-surface: #fdfcf8; /* matches the logo's own background */
+
+  /* --- Ink -------------------------------------------------------------- */
+  --color-ink: #16190f; /* headings */
+  --color-ink-soft: #3d4437; /* body copy */
+  --color-ink-muted: #6b7365; /* captions, meta */
+
+  /* --- Forest green (primary) ------------------------------------------ */
+  --color-forest-950: #04130a;
+  --color-forest-900: #0b2a16;
+  --color-forest-800: #103a1f;
+  --color-forest-700: #144b27;
+  --color-forest-600: #1b5f31;
+  --color-forest-500: #27793f;
+  --color-forest-400: #3d9354;
+
+  /* --- Leaf green (secondary) ------------------------------------------ */
+  --color-leaf-600: #3d7020;
+  --color-leaf-500: #4e8a2a;
+  --color-leaf-400: #6ca83d;
+  --color-leaf-300: #92c46a;
+
+  /* --- Gold (accent) ---------------------------------------------------- */
+  --color-gold-700: #8d6420;
+  --color-gold-600: #a8792a;
+  --color-gold-500: #c79a2e;
+  --color-gold-400: #dcb65c;
+  --color-gold-200: #eeddbb;
+  --color-gold-100: #f6edd8;
+
+  /* --- Earth accents (spice pigments) ----------------------------------- */
+  --color-clay-600: #8d4222;
+  --color-clay-500: #a6512b;
+  --color-saffron-500: #d98324;
+  --color-chilli-500: #b23a2b;
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-brand-in: cubic-bezier(0.62, 0, 0.35, 1);
+
+  /* --- Shape ------------------------------------------------------------- */
+  --radius-card: 4px;
+  --radius-pill: 999px;
+
+  /* --- Elevation --------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgb(11 42 22 / 0.04), 0 8px 24px -12px rgb(11 42 22 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 42 22 / 0.05), 0 24px 48px -20px rgb(11 42 22 / 0.22);
+  --shadow-nav: 0 1px 0 rgb(22 25 15 / 0.06), 0 10px 30px -22px rgb(11 42 22 / 0.35);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: light;
+    --nav-h: 5.25rem;
+    --vg-grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.3'/%3E%3C/svg%3E");
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --nav-h: 5.75rem;
+    }
+  }
+
+  * {
+    border-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis drives scrolling; disable native smooth behaviour while it is
+     active so the two systems never fight each other. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-forest-700);
+    color: var(--color-gold-200);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Anchor offset for the sticky header */
+  [id] {
+    scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+
+/* ==========================================================================
+   COMPONENT UTILITIES
+   ========================================================================== */
+@layer components {
+  .vg-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold-700);
+  }
+
+  /* Thin gold rule used under eyebrows and beside section labels */
+  .vg-rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      var(--color-gold-500),
+      color-mix(in oklab, var(--color-gold-500) 10%, transparent)
+    );
+  }
+
+  /* Underline that grows from the left on hover — used on nav links */
+  .vg-underline {
+    position: relative;
+  }
+  .vg-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-brand);
+  }
+  .vg-underline:hover::after,
+  .vg-underline[data-active='true']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Paper grain overlay. One tiny inline SVG, no extra network request. */
+  .vg-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: var(--vg-grain-url);
+    background-size: 160px 160px;
+  }
+}
+
+/* ==========================================================================
+   MOTION PRIMITIVES
+   Elements marked data-reveal start hidden and are animated in by the
+   ScrollReveal component. The rules below guarantee they become visible
+   again if JavaScript never runs or motion is reduced.
+   ========================================================================== */
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  html.no-js [data-reveal],
+  html.vg-reduced-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Slim, unobtrusive scrollbar that matches the brand */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-forest-700) 40%, var(--color-canvas-soft));
+  border-radius: 999px;
+  border: 3px solid var(--color-canvas-soft);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest-700);
+}
+
+/* One-shot attention pulse for the floating WhatsApp button. */
+@keyframes vg-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* Hero backdrop auras. Long, low-amplitude drifts — transform and opacity
+   only, so they stay on the compositor. */
+@keyframes vg-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.12);
+  }
+}
+
+@keyframes vg-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-7%, -4%, 0) scale(1);
+  }
+}
+
+/* Scroll cue nudge */
+@keyframes vg-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}

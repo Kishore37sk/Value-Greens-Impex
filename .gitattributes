@@ -1,0 +1,21 @@
+# Normalise line endings so the repo is identical regardless of the OS a
+# contributor checks it out on. Text files are stored LF in the repo and
+# checked out native; binaries are never touched.
+* text=auto eol=lf
+
+# Windows-only files keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets — never normalise, never diff as text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+
+# Keep generated lockfiles out of diffs and review noise
+package-lock.json -diff linguist-generated

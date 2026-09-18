@@ -1,0 +1,5 @@
+# Value Greens Impex
+User-agent: *
+Allow: /
+
+Sitemap: https://www.valuegreensimpex.com/sitemap.xml

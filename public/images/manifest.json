@@ -1,0 +1,146 @@
+{
+  "license": "Pexels License",
+  "generated": "2026-09-18T09:16:57.276Z",
+  "images": [
+    {
+      "slug": "cumin-seeds",
+      "category": "spices",
+      "id": 35809378,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "coriander-seeds",
+      "category": "spices",
+      "id": 14430641,
+      "wide": false,
+      "source": "1800x1800"
+    },
+    {
+      "slug": "fennel-seeds",
+      "category": "spices",
+      "id": 5988041,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "fenugreek-seeds",
+      "category": "spices",
+      "id": 5987968,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "mustard-seeds",
+      "category": "spices",
+      "id": 5988321,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "turmeric",
+      "category": "spices",
+      "id": 6220707,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "red-chilli",
+      "category": "spices",
+      "id": 6902055,
+      "wide": true,
+      "source": "1800x1350"
+    },
+    {
+      "slug": "black-pepper",
+      "category": "spices",
+      "id": 8559086,
+      "wide": false,
+      "source": "1800x1198"
+    },
+    {
+      "slug": "cardamom",
+      "category": "spices",
+      "id": 6086300,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "cinnamon-cassia",
+      "category": "spices",
+      "id": 31665263,
+      "wide": false,
+      "source": "1800x3200"
+    },
+    {
+      "slug": "cloves",
+      "category": "spices",
+      "id": 6087276,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "spice-powders",
+      "category": "spices",
+      "id": 31280796,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "cotton-garments",
+      "category": "garments",
+      "id": 39493027,
+      "wide": false,
+      "source": "1800x1350"
+    },
+    {
+      "slug": "t-shirts",
+      "category": "garments",
+      "id": 8346214,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "shirts",
+      "category": "garments",
+      "id": 17315934,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "trousers",
+      "category": "garments",
+      "id": 4109797,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "kurtis",
+      "category": "garments",
+      "id": 28512787,
+      "wide": false,
+      "source": "1800x2700"
+    },
+    {
+      "slug": "sarees",
+      "category": "garments",
+      "id": 38890438,
+      "wide": true,
+      "source": "1800x1350"
+    },
+    {
+      "slug": "home-textiles",
+      "category": "garments",
+      "id": 4210372,
+      "wide": false,
+      "source": "1800x1200"
+    },
+    {
+      "slug": "kidswear",
+      "category": "garments",
+      "id": 28259743,
+      "wide": false,
+      "source": "1800x2400"
+    }
+  ]
+}
