@@ -41,7 +41,8 @@ export const CHOSEN = {
   turmeric: { id: 6220707, category: 'spices' },
   'red-chilli': { id: 6902055, category: 'spices', wide: true },
   'black-pepper': { id: 8559086, category: 'spices' },
-  cardamom: { id: 6086300, category: 'spices' },
+  // cardamom: supplied by the client (WhatsApp photo, Nov 2026) — not from
+  // Pexels, so it is left out here to stop a re-run overwriting it.
   'cinnamon-cassia': { id: 31665263, category: 'spices' },
   cloves: { id: 6087276, category: 'spices' },
   'spice-powders': { id: 31280796, category: 'spices' },

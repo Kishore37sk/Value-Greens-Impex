@@ -51,7 +51,7 @@ swapping a photo means changing one number and re-running the second command.
 | turmeric | spices | [6220707](https://www.pexels.com/photo/6220707/) |
 | red-chilli | spices | [6902055](https://www.pexels.com/photo/6902055/) |
 | black-pepper | spices | [8559086](https://www.pexels.com/photo/8559086/) |
-| cardamom | spices | [6086300](https://www.pexels.com/photo/6086300/) |
+| cardamom | spices | Client-supplied photo (not Pexels) |
 | cinnamon-cassia | spices | [31665263](https://www.pexels.com/photo/31665263/) |
 | cloves | spices | [6087276](https://www.pexels.com/photo/6087276/) |
 | spice-powders | spices | [31280796](https://www.pexels.com/photo/31280796/) |
